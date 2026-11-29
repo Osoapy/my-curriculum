@@ -142,7 +142,7 @@ const curriculoEN = {
   links: [
     { texto: "GitHub: ", link: { rotulo: "github.com/Osoapy", url: "https://github.com/Osoapy" } },
     { texto: "LinkedIn: ", link: { rotulo: "linkedin.com/in/joao-gabriel-vieira-silva", url: "https://www.linkedin.com/in/joao-gabriel-vieira-silva" } },
-    { texto: "Portfolio: ", link: { rotulo: "osoapy.github.io/portrait/", url: "https://osoapy.github.io/portrait/" } }
+    { texto: "Portfolio: ", link: { rotulo: "osoapy.github.io/portrait/?lang=en", url: "https://osoapy.github.io/portrait/?lang=en" } }
   ],
   experiencia: [
     { empresa: "AM3 Soluções", cargo: "Junior Full-Stack Developer", periodo: "05/2026 – {mesAnterior}", descricao: "I develop and maintain web and mobile applications with Flutter/Dart and FlutterFlow, implementing interfaces, navigation flows, deep links, and integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET.", descricoes: { dev: "I develop and maintain web and mobile applications with Flutter/Dart and FlutterFlow, implementing interfaces, navigation flows, deep links, and integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET.", "ui-ux": "I design and implement web and mobile interfaces, structure navigation flows and deep links, and contribute to application integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET." } },
