@@ -9,6 +9,7 @@ const curriculoPT = {
   `,
 
   formacao: [
+    "Pós-graduação em **Ciência de Dados** - IFPB (em andamento)",
     "Pós-graduação em **Docência para o Ensino Superior** - Faculdade IMES (em andamento)",
     "Curso superior em **Análise e Desenvolvimento de Sistemas** - IFPB (2026)",
     "Graduação sanduíche em **Engenharia Informática** - Mondragon Unibertsitatea, Espanha (2026)"
@@ -23,8 +24,8 @@ const curriculoPT = {
   experiencia: [
     {
       empresa: "AM3 Soluções",
-      cargo: "Desenvolvedor Full Stack",
-      periodo: "05/2026 – atualmente",
+      cargo: "Desenvolvedor Full Stack Júnior",
+      periodo: "05/2026 – {mesAnterior}",
       descricao: "Atuo no desenvolvimento e na manutenção de aplicações web e mobile com Flutter/Dart e FlutterFlow, implementando interfaces, fluxos de navegação, deep links e integrações com terminais POS. Também integro sistemas ERP às APIs de bancos usando VB.NET.",
       descricoes: {
         dev: "Atuo no desenvolvimento e na manutenção de aplicações web e mobile com Flutter/Dart e FlutterFlow, implementando interfaces, fluxos de navegação, deep links e integrações com terminais POS. Também integro sistemas ERP às APIs de bancos usando VB.NET.",
@@ -133,6 +134,7 @@ const curriculoEN = {
   nome: "João Gabriel Vieira Silva", foto: "assets/foto.png", dataNascimento: "2005-10-23",
   info: `Age: {idade} years<br>Phone: +55 (83) 99408-5691<br>Email: <a href="mailto:joaogabriel61.cz@gmail.com">joaogabriel61.cz@gmail.com</a><br>`,
   formacao: [
+    "Postgraduate studies in **Data Science** - IFPB (in progress)",
     "Postgraduate studies in **Higher Education Teaching** - Faculdade IMES (in progress)",
     "Higher education degree in **Systems Analysis and Development** - IFPB (2026)",
     "Study-abroad degree programme in **Computer Engineering** - Mondragon Unibertsitatea, Spain (2026)"
@@ -143,7 +145,7 @@ const curriculoEN = {
     { texto: "Portfolio: ", link: { rotulo: "osoapy.github.io/portrait/", url: "https://osoapy.github.io/portrait/" } }
   ],
   experiencia: [
-    { empresa: "AM3 Soluções", cargo: "Full-Stack Developer", periodo: "05/2026 – present", descricao: "I develop and maintain web and mobile applications with Flutter/Dart and FlutterFlow, implementing interfaces, navigation flows, deep links, and integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET.", descricoes: { dev: "I develop and maintain web and mobile applications with Flutter/Dart and FlutterFlow, implementing interfaces, navigation flows, deep links, and integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET.", "ui-ux": "I design and implement web and mobile interfaces, structure navigation flows and deep links, and contribute to application integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET." } },
+    { empresa: "AM3 Soluções", cargo: "Junior Full-Stack Developer", periodo: "05/2026 – {mesAnterior}", descricao: "I develop and maintain web and mobile applications with Flutter/Dart and FlutterFlow, implementing interfaces, navigation flows, deep links, and integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET.", descricoes: { dev: "I develop and maintain web and mobile applications with Flutter/Dart and FlutterFlow, implementing interfaces, navigation flows, deep links, and integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET.", "ui-ux": "I design and implement web and mobile interfaces, structure navigation flows and deep links, and contribute to application integrations with POS terminals. I also integrate ERP systems with bank APIs using VB.NET." } },
     { empresa: "Paraíba State Research Support Foundation (FAPESQ)", cargo: "Undergraduate Research Fellow", periodo: "09/2025 – 02/2026", descricao: "I developed an educational product about Artificial Neural Networks and Artificial Intelligence during my undergraduate research project linked to the study-abroad programme in Spain.", views: ["dev", "tudo"] },
     { empresa: "Mondragon Unibertsitatea", cargo: "Artificial Intelligence Researcher", periodo: "09/2025 – 01/2026", descricao: "I studied software architecture for counterintelligence systems designed to combat scammers using Artificial Intelligence and developed Python and machine learning solutions for problems proposed by OpenAI.", views: ["dev", "tudo"] },
     { empresa: "Loopis Soluções Tecnológicas (Junior Enterprise)", cargo: "Human Resources Director and Scrum Master", periodo: "10/2023 – 06/2026", descricao: "I worked as Scrum Master coordinating development teams and supported projects through requirements gathering, documentation, market analysis, and active client prospecting.", descricoes: { dev: "I worked as Scrum Master coordinating development teams. I also gathered requirements and documented projects.", "ui-ux": "I worked as Scrum Master, identified project needs, documented requirements, and collaborated with development teams. I also supported market analysis." } },
@@ -182,6 +184,6 @@ const curriculoEN = {
 };
 
 const curriculos = {
-  "pt-BR": { dados: curriculoPT, alternativo: "EN-EU", exportar: "Exportar para PDF", titulo: "Currículo - João Gabriel", secoes: { formacao: "Formação Acadêmica", links: "Links Importantes", experiencia: "Experiência Profissional", extracurricular: "Cursos e Capacitações", marcosTecnicos: "Formação e Conquistas Técnicas", hardSkills: "Hard skills", softSkills: "Soft skills" } },
-  "en-EU": { dados: curriculoEN, alternativo: "PT-BR", exportar: "Export as PDF", titulo: "CV - João Gabriel", secoes: { formacao: "Education", links: "Important Links", experiencia: "Professional Experience", extracurricular: "Courses and Training", marcosTecnicos: "Technical Training and Achievements", hardSkills: "Hard skills", softSkills: "Soft skills" } }
+  "pt-BR": { dados: curriculoPT, alternativo: "EN-EU", exportar: "Exportar para PDF", layoutTitulo: "Layout", layouts: { classico: "Clássico", moderno: "Moderno", lateral: "Lateral", minimalista: "Minimalista" }, titulo: "Currículo - João Gabriel", secoes: { formacao: "Formação Acadêmica", links: "Links Importantes", experiencia: "Experiência Profissional", extracurricular: "Cursos e Capacitações", marcosTecnicos: "Formação e Conquistas Técnicas", hardSkills: "Hard skills", softSkills: "Soft skills" } },
+  "en-EU": { dados: curriculoEN, alternativo: "PT-BR", exportar: "Export as PDF", layoutTitulo: "Layout", layouts: { classico: "Classic", moderno: "Modern", lateral: "Sidebar", minimalista: "Minimal" }, titulo: "CV - João Gabriel", secoes: { formacao: "Education", links: "Important Links", experiencia: "Professional Experience", extracurricular: "Courses and Training", marcosTecnicos: "Technical Training and Achievements", hardSkills: "Hard skills", softSkills: "Soft skills" } }
 };

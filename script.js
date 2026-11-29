@@ -5,6 +5,9 @@ const viewInformada = new URLSearchParams(window.location.search).get("view");
 const view = viewsValidas.includes(viewInformada) ? viewInformada : "dev";
 let idioma = localStorage.getItem("idioma-curriculo") || "pt-BR";
 if (!curriculos[idioma]) idioma = "pt-BR";
+const layoutsValidos = ["classico", "moderno", "lateral", "minimalista"];
+const layoutInformado = new URLSearchParams(window.location.search).get("layout");
+let layout = [layoutInformado, localStorage.getItem("layout-curriculo")].find(opcao => layoutsValidos.includes(opcao)) || "classico";
 
 // Use **texto** nos dados para renderizar apenas aquele trecho em negrito.
 function textoFormatado(elemento, texto) {
@@ -48,7 +51,7 @@ function itemExperiencia(container, item, titulo) {
   strong.textContent = item[titulo];
   const quote = document.createElement("span");
   quote.className = "quote";
-  quote.textContent = `${item.cargo ? `${item.cargo} - ` : ""}${item.periodo}`;
+  quote.textContent = `${item.cargo ? `${item.cargo} - ` : ""}${item.periodo.replace("{mesAnterior}", mesAnterior())}`;
   p.append(strong, quote, document.createElement("br"));
   textoFormatado(p, item.descricoes?.[view] || item.descricao);
   container.append(p);
@@ -63,6 +66,32 @@ function calcularIdade(dataNascimento, hoje = new Date()) {
   return hoje.getFullYear() - ano - Number(aniversarioAindaNaoChegou);
 }
 
+// Use {mesAnterior} no período para mostrar sempre o mês anterior ao atual (MM/AAAA).
+function mesAnterior(hoje = new Date()) {
+  const data = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
+  return `${String(data.getMonth() + 1).padStart(2, "0")}/${data.getFullYear()}`;
+}
+
+function renderizarLayouts(configuracao) {
+  document.body.dataset.layout = layout;
+  ids("titulo-layout").textContent = configuracao.layoutTitulo;
+  ids("opcoes-layout").replaceChildren(...layoutsValidos.map(opcao => {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    const miniatura = document.createElement("span");
+    miniatura.className = `miniatura miniatura-${opcao}`;
+    miniatura.setAttribute("aria-hidden", "true");
+    botao.append(miniatura, configuracao.layouts[opcao]);
+    botao.setAttribute("aria-pressed", String(opcao === layout));
+    botao.addEventListener("click", () => {
+      layout = opcao;
+      localStorage.setItem("layout-curriculo", layout);
+      renderizarLayouts(configuracao);
+    });
+    return botao;
+  }));
+}
+
 function renderizar() {
   const configuracao = curriculos[idioma];
   const curriculo = configuracao.dados;
@@ -75,6 +104,7 @@ function renderizar() {
   document.querySelectorAll("[data-secao]").forEach(titulo => titulo.textContent = configuracao.secoes[titulo.dataset.secao]);
   ids("btn-pdf").textContent = configuracao.exportar;
   ids("btn-idioma").textContent = configuracao.alternativo;
+  renderizarLayouts(configuracao);
   containers.forEach(container => container.replaceChildren());
   curriculo.formacao.forEach(item => itemLista(ids("formacao"), item, "item-menor", "• "));
   curriculo.links.forEach(item => itemLista(ids("links"), item, "item-menor-bullet", "• "));
