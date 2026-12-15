@@ -1,6 +1,6 @@
 const curriculoPT = {
   nome: "João Gabriel Vieira Silva",
-  foto: "assets/foto.png",
+  foto: "assets/foto-2026.jpg",
   dataNascimento: "2005-10-23",
   info: `
     Idade: {idade} anos<br>
@@ -159,7 +159,7 @@ const curriculoPT = {
 // Cada idioma tem todos os textos do currículo no mesmo formato. Assim, trocar
 // qualquer conteúdo não exige mexer no HTML nem no renderizador.
 const curriculoEN = {
-  nome: "João Gabriel Vieira Silva", foto: "assets/foto.png", dataNascimento: "2005-10-23",
+  nome: "João Gabriel Vieira Silva", foto: "assets/foto-2026.jpg", dataNascimento: "2005-10-23",
   info: `Age: {idade} years<br>Phone: +55 (83) 99408-5691<br>Email: <a href="mailto:joaogabriel61.cz@gmail.com">joaogabriel61.cz@gmail.com</a><br>`,
   formacao: [
     "Postgraduate studies in **Data Science** - IFPB (in progress)",
