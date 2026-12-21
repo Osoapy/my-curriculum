@@ -334,7 +334,11 @@ a {
   .pagina {
     width: 210mm;
     max-width: none;
-    min-height: 297mm;
+    /* Altura exata de uma folha: com min-height a página podia crescer alguns
+       pixels (o Firefox mede fontes diferente do Chrome) e sobrar uma folha em branco. */
+    height: 297mm;
+    min-height: 0;
+    overflow: hidden;
     margin: 0;
     padding: 8mm;
     break-after: page;
